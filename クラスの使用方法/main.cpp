@@ -1,4 +1,6 @@
 #include <Novice.h>
+//自分で作ったヘッダファイルは""で囲むとわかりやすい
+#include "Player.h"
 
 const char kWindowTitle[] = "MyGame";
 
@@ -12,6 +14,12 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 	char keys[256] = {0};
 	char preKeys[256] = {0};
 
+	//プレイヤークラスをmain.cppに作成する
+	Player* player = new Player();
+
+	//プレイヤークラスの初期化
+	player->Initialize();
+
 	// ウィンドウの×ボタンが押されるまでループ
 	while (Novice::ProcessMessage() == 0) {
 		// フレームの開始
@@ -24,7 +32,10 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		///
 		/// ↓更新処理ここから
 		///
-
+	
+		//プレイヤークラスの更新
+		player->Update();
+		
 		///
 		/// ↑更新処理ここまで
 		///
@@ -32,6 +43,9 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		///
 		/// ↓描画処理ここから
 		///
+		
+		//プレイヤークラスの描画
+		player->Draw();
 
 		///
 		/// ↑描画処理ここまで
@@ -48,5 +62,9 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 
 	// ライブラリの終了
 	Novice::Finalize();
+
+	//プレイヤークラスの解放
+	delete player;//newをしようしたらdeleteでその変数を解放しないと最悪ゲームがクラッシュする
+
 	return 0;
 }
